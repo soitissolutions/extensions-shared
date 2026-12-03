@@ -11,12 +11,13 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 header {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   justify-content: space-between;
 }
@@ -28,6 +29,7 @@ h1 {
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -43,4 +45,6 @@ h1 {
   overflow: auto;
   padding: 0.75rem;
   white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
 }

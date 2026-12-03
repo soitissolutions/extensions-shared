@@ -77,7 +77,7 @@ test('local-only startup registers the writer without starting sync', async () =
   expect(browser.startup()).toBe(startup)
   await startup
   await browser.installed({ reason: 'install' })
-  expect(browser.storage).toEqual({ settings: {} })
+  expect(browser.storage).toEqual({ settings: {}, backgroundDiagnostics: expect.any(Array) })
   expect(sync.initSettingsSync).toHaveBeenCalledWith({
     apiBase: 'https://pro.soitis.dev',
     proEnabled: false,

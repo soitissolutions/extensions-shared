@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extension diagnostics</title>
+  <link rel="stylesheet" href="trace.css">
+</head>
+<body>
+  <header>
+    <h1>Extension diagnostics</h1>
+    <div class="actions">
+      <button type="button" id="run">Run checks</button>
+      <button type="button" id="copy">Copy report</button>
+      <button type="button" id="download">Export report</button>
+    </div>
+  </header>
+  <p id="status" role="status">Reports omit saved settings and account details. Checks use temporary storage keys and do not change features or sync. Error messages may contain technical details; review before sharing.</p>
+  <pre id="trace"></pre>
+  <script type="module" src="diagnostics-page.js"></script>
+</body>
+</html>

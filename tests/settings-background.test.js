@@ -310,7 +310,10 @@ describe('one-shot synced imports', () => {
       if (typeof status == 'number') fetchMock.mockResolvedValueOnce(jsonResponse({}, status))
       else fetchMock.mockRejectedValueOnce(new Error('offline'))
       await expect(setSettings({}, { replace: true })).rejects.toThrow()
-      expect(browser.storage).toEqual(before)
+      const { optionsDiagnostics, backgroundDiagnostics, ...after } = browser.storage
+      expect(after).toEqual(before)
+      expect(backgroundDiagnostics.at(-1).stage).toBe('settings-write-failed')
+      expect(optionsDiagnostics.at(-1).stage).toBe('settings-save-failed')
       expect(browser.alarms.has(PUSH_ALARM)).toBe(false)
     },
   )

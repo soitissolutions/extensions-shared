@@ -1,3 +1,4 @@
+import { exportJsonFile } from './json-export.js'
 import { get, setSettings } from './settings.js'
 
 /**
@@ -42,25 +43,7 @@ export function createSettingsTransferController({
     )
     const json = JSON.stringify(transfer.createSettingsExport(sorted, version), null, 2)
     const filename = `${filenamePrefix}-v${version}-settings.json`
-    const blob = new Blob([json], { type: 'application/json' })
-    if (browser == 'ios') {
-      const file = new File([blob], filename, { type: 'application/json' })
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: filename })
-      } else {
-        window.open(`data:application/json;charset=utf-8,${encodeURIComponent(json)}`)
-      }
-      return
-    }
-    const url = URL.createObjectURL(blob)
-    try {
-      const anchor = document.createElement('a')
-      anchor.download = filename
-      anchor.href = url
-      anchor.click()
-    } finally {
-      requestIdleCallback(() => URL.revokeObjectURL(url))
-    }
+    await exportJsonFile(json, filename, browser == 'ios', document)
   }
 
   function importSettings() {

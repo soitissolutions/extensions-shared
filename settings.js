@@ -1,3 +1,4 @@
+import { diagnosticRequest, recordDiagnostic } from './diagnostics.js'
 //#region Constants
 export const OPEN_APP_MESSAGE = 'OPEN_APP'
 export const SERVER_ORIGIN = (() => {
@@ -82,8 +83,11 @@ export function sendMessage(message) {
  * @param {{replace?: boolean}} [options]
  */
 export async function setSettings(changes, { replace = false } = {}) {
-  const response = await sendMessage({ type: SET_SETTINGS_MESSAGE, settings: changes, replace })
-  if (!response) throw new Error('Settings update was not acknowledged')
-  if (response.error) throw new Error(response.error)
+  try {
+    await diagnosticRequest({ type: SET_SETTINGS_MESSAGE, settings: changes, replace }, 60000)
+  } catch (error) {
+    void recordDiagnostic('options', 'settings-save-failed', error)
+    throw error
+  }
 }
 //#endregion

@@ -1,3 +1,10 @@
+import {
+  captureDiagnosticErrors,
+  DIAGNOSTIC_MESSAGE,
+  errorText,
+  probeDiagnosticStorage,
+  recordDiagnostic,
+} from './diagnostics.js'
 import { get, SERVER_ORIGIN, set } from './settings.js'
 import { initSettingsSync, startSync } from './settings-background.js'
 import { runSettingsMigrations, scheduleSettingsMigrations } from './settings-migrations.js'
@@ -35,6 +42,18 @@ export function initBackground({
   proEnabled = false,
   apiBase = SERVER_ORIGIN,
 }) {
+  captureDiagnosticErrors('background', globalThis)
+  void recordDiagnostic('background', 'worker-started')
+  chrome.runtime.onMessage.addListener((message, _sender, respond) => {
+    if (message?.type != DIAGNOSTIC_MESSAGE || !['ping', 'storage'].includes(message.operation))
+      return
+    const task = message.operation == 'ping' ? Promise.resolve() : probeDiagnosticStorage()
+    task.then(
+      () => respond({ ok: true, version: chrome.runtime.getManifest().version }),
+      (error) => respond({ error: errorText(error) }),
+    )
+    return true
+  })
   const IS_SAFARI = location.protocol.startsWith('safari-web-extension:')
 
   //#region Functions
@@ -79,9 +98,15 @@ export function initBackground({
   }
 
   initSettingsSync({ apiBase, proEnabled })
-  const startup = main().catch((error) => {
-    console.error('[background]', error)
-  })
+  void recordDiagnostic('background', 'listeners-registered')
+  const startup = main()
+    .then(() => {
+      void recordDiagnostic('background', 'startup-completed')
+    })
+    .catch((error) => {
+      void recordDiagnostic('background', 'startup-failed', error)
+      console.error('[background]', error)
+    })
 
   chrome.storage.local.get({ enabled: true }, ({ enabled }) => {
     updateToolbarIcon(enabled)
@@ -89,7 +114,10 @@ export function initBackground({
 
   chrome.runtime.onInstalled.addListener((details) => {
     const startup = main(details)
-    startup.catch((error) => console.error('[background]', error))
+    startup.catch((error) => {
+      void recordDiagnostic('background', 'installation-startup-failed', error)
+      console.error('[background]', error)
+    })
     if (details.reason == 'install') {
       chrome.tabs.create({
         url: `https://soitis.dev/${productPath}/welcome`,

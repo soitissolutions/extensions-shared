@@ -1,3 +1,4 @@
+import { DIAGNOSTIC_MESSAGE, probeDiagnosticStorage, recordDiagnostic } from './diagnostics.js'
 import {
   ACCOUNT_LINKED_MESSAGE,
   ACCOUNT_UNLINKED_MESSAGE,
@@ -633,6 +634,12 @@ export function initSettingsSync(config = {}) {
   if (CONFIG.proEnabled) trace('worker.started')
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg.type == DIAGNOSTIC_MESSAGE && msg.operation == 'settings-queue') {
+      return keepMessageChannelOpen(
+        withSettingsWrite(() => probeDiagnosticStorage()).then(() => ({ ok: true })),
+        sendResponse,
+      )
+    }
     if (msg.type == SET_SETTINGS_MESSAGE) {
       const write = () => writeSettings(msg.settings, { replace: msg.replace === true })
       const task = CONFIG.proEnabled && msg.replace ? queueSync(write) : write()
@@ -644,7 +651,10 @@ export function initSettingsSync(config = {}) {
           }
           return {}
         })
-        .then(sendResponse, (error) => sendResponse({ error: String(error.message || error) }))
+        .then(sendResponse, (error) => {
+          void recordDiagnostic('background', 'settings-write-failed', error)
+          sendResponse({ error: String(error.message || error) })
+        })
       return true
     }
     if (!CONFIG.proEnabled) return
