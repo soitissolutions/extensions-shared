@@ -254,8 +254,8 @@ options-button.option-row.button {
 }
 /* #endregion */
 
-/* #region Firefox */
-:where(body.firefox) {
+/* #region Firefox (Proton) */
+:where(body.firefox, body.firefox-proton) {
   /* Vertical spacing */
   --group-gap: 16px;
   --group-content-gap: 20px;
@@ -346,14 +346,18 @@ options-button.option-row.button {
     min-height: 32px;
     padding: 6px 12px;
     white-space: nowrap;
-    border-radius: 8px;
+    border-radius: var(--firefox-tab-radius, 8px);
     &:hover {
       background: var(--hover-background);
     }
     &[aria-selected="true"] {
-      border-color: var(--control-accent);
-      color: var(--control-accent);
-      background: color-mix(in srgb, var(--control-accent) 10%, transparent);
+      border-color: var(--firefox-tab-selected-border, var(--control-accent));
+      color: var(--firefox-tab-selected-text, var(--control-accent));
+      background: var(
+        --firefox-tab-selected-background,
+        color-mix(in srgb, var(--control-accent) 10%, transparent)
+      );
+      font-weight: var(--firefox-tab-selected-weight, inherit);
     }
   }
   .header-actions button:focus-visible {
@@ -417,7 +421,7 @@ options-button.option-row.button {
     align-items: center;
     background: transparent;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--firefox-button-radius, 8px);
     color: var(--text-primary);
     cursor: pointer;
     font: inherit;
@@ -474,9 +478,9 @@ options-button.option-row.button {
     width: 12px;
   }
   #featureSearchInput {
-    background: light-dark(white, #42414d);
+    background: var(--firefox-input-background, light-dark(white, #42414d));
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--firefox-input-radius, 8px);
     box-sizing: border-box;
     color: var(--text-primary);
     font: inherit;
@@ -678,15 +682,18 @@ options-button.option-row.button {
   .select select {
     appearance: none;
     align-self: flex-start;
-    background-color: color-mix(in srgb, currentColor 7%, transparent);
+    background-color: var(
+      --firefox-button-background,
+      color-mix(in srgb, currentColor 7%, transparent)
+    );
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='%2315141a' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-position: right 16px center;
     background-repeat: no-repeat;
     background-size: 16px;
-    border: 1px solid transparent;
-    border-radius: 8px;
+    border: 1px solid var(--firefox-button-border, transparent);
+    border-radius: var(--firefox-button-radius, 8px);
     box-sizing: border-box;
-    color: #15141a;
+    color: var(--firefox-button-text, #15141a);
     font: inherit;
     font-weight: 600;
     min-height: 32px;
@@ -699,10 +706,16 @@ options-button.option-row.button {
       background-position: left 16px center;
     }
     &:is(:hover, :open):not(:disabled) {
-      background-color: color-mix(in srgb, currentColor 14%, transparent);
+      background-color: var(
+        --firefox-button-hover,
+        color-mix(in srgb, currentColor 14%, transparent)
+      );
     }
     &:active:not(:disabled) {
-      background-color: color-mix(in srgb, currentColor 21%, transparent);
+      background-color: var(
+        --firefox-button-active,
+        color-mix(in srgb, currentColor 21%, transparent)
+      );
     }
     &:focus-visible {
       outline: 2px solid var(--control-accent);
@@ -722,7 +735,7 @@ options-button.option-row.button {
     }
     @media (prefers-color-scheme: dark) {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='%23fbfbfe' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      color: #fbfbfe;
+      color: var(--firefox-button-text, #fbfbfe);
     }
     @media (forced-colors: active) {
       appearance: auto;
@@ -751,11 +764,14 @@ options-button.option-row.button {
   .panel button {
     appearance: none;
     align-items: center;
-    background-color: color-mix(in srgb, currentColor 7%, transparent);
-    border: 1px solid transparent;
-    border-radius: 8px;
+    background-color: var(
+      --firefox-button-background,
+      color-mix(in srgb, currentColor 7%, transparent)
+    );
+    border: 1px solid var(--firefox-button-border, transparent);
+    border-radius: var(--firefox-button-radius, 8px);
     box-sizing: border-box;
-    color: #15141a;
+    color: var(--firefox-button-text, #15141a);
     cursor: pointer;
     display: inline-flex;
     font: inherit;
@@ -765,10 +781,16 @@ options-button.option-row.button {
     max-width: 100%;
     padding: 4px 16px;
     &:hover:not(:disabled) {
-      background-color: color-mix(in srgb, currentColor 14%, transparent);
+      background-color: var(
+        --firefox-button-hover,
+        color-mix(in srgb, currentColor 14%, transparent)
+      );
     }
     &:active:not(:disabled) {
-      background-color: color-mix(in srgb, currentColor 21%, transparent);
+      background-color: var(
+        --firefox-button-active,
+        color-mix(in srgb, currentColor 21%, transparent)
+      );
     }
     &:focus-visible {
       outline: 2px solid var(--control-accent);
@@ -779,7 +801,7 @@ options-button.option-row.button {
       opacity: 0.5;
     }
     @media (prefers-color-scheme: dark) {
-      color: #fbfbfe;
+      color: var(--firefox-button-text, #fbfbfe);
     }
     @media (forced-colors: active) {
       background-color: ButtonFace;
@@ -840,6 +862,52 @@ options-button.option-row.button {
     }
   }
   /* #endregion */
+}
+/* #endregion */
+
+/* #region Firefox Nova */
+/* Design system tokens from tokens-shared.css, tokens-brand.css and moz-page-nav.tokens.css */
+:where(body.firefox) {
+  --background: light-dark(#f7f6fb, #131215);
+  --border: light-dark(#817f84, #949297);
+  --hover-background: light-dark(#d2c8ec, #75669f);
+  --text-primary: light-dark(#180e30, #f2f0f8);
+  --text-secondary: color-mix(in srgb, var(--text-primary) 69%, transparent);
+  --group-background: light-dark(white, #252428);
+  --control-accent: light-dark(#764edd, #b89cff);
+
+  --firefox-button-background: transparent;
+  --firefox-button-border: var(--control-accent);
+  --firefox-button-hover: var(--hover-background);
+  --firefox-button-active: light-dark(#b6aad9, #9687c0);
+  --firefox-button-text: light-dark(#161423, #fcfbff);
+  --firefox-button-radius: 24px;
+  --firefox-input-background: var(--group-background);
+  --firefox-input-radius: 12px;
+  --firefox-tab-radius: 9999px;
+  --firefox-tab-selected-background: var(--control-accent);
+  --firefox-tab-selected-border: transparent;
+  --firefox-tab-selected-text: light-dark(white, #252428);
+  --firefox-tab-selected-weight: 600;
+
+  :is(.header-actions, .group-disclosure) svg {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (forced-colors: active) {
+    --background: Canvas;
+    --border: ButtonText;
+    --hover-background: ButtonFace;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --group-background: Canvas;
+    --control-accent: Highlight;
+    --firefox-input-background: Field;
+    --firefox-tab-selected-background: Highlight;
+    --firefox-tab-selected-border: Highlight;
+    --firefox-tab-selected-text: HighlightText;
+  }
 }
 /* #endregion */
 
