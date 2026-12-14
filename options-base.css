@@ -690,7 +690,7 @@ options-button.option-row.button {
     background-position: right 16px center;
     background-repeat: no-repeat;
     background-size: 16px;
-    border: 1px solid var(--firefox-button-border, transparent);
+    border: 1px solid var(--firefox-select-border, var(--firefox-button-border, transparent));
     border-radius: var(--firefox-button-radius, 8px);
     box-sizing: border-box;
     color: var(--firefox-button-text, #15141a);
@@ -884,6 +884,7 @@ options-button.option-row.button {
   --firefox-button-radius: 24px;
   --firefox-input-background: var(--group-background);
   --firefox-input-radius: 12px;
+  --firefox-select-border: light-dark(black, white);
   --firefox-tab-radius: 9999px;
   --firefox-tab-selected-background: var(--control-accent);
   --firefox-tab-selected-border: transparent;
